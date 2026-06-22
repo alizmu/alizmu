@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三角洲行动 - 改枪码大全</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #f5f3f0; --card: #ffffff; --text: #2c2416; --text2: #6b5e4a;
+  --gold: #c8943e; --gold-bg: #fdf6e8; --blue: #3b6fb6; --blue-bg: #eef4fb;
+  --green: #5a8f4a; --green-bg: #eef7ea; --red: #c0392b;
+  --border: #e5dfd5; --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+  --radius: 12px; --radius-sm: 8px; --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+/* Header */
+.header { background: linear-gradient(135deg, #1a1815 0%, #3d3226 40%, #5c4a32 100%); color: #fff; padding: 40px 20px 32px; text-align: center; position: relative; overflow: hidden; }
+.header::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at 30% 50%, rgba(200,148,62,0.15) 0%, transparent 60%), radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.05) 0%, transparent 50%); }
+.header h1 { font-size: 2.6em; font-weight: 800; letter-spacing: 2px; position: relative; margin-bottom: 6px; }
+.header h1 span { color: #c8943e; }
+.header p { font-size: 1.05em; opacity: 0.75; position: relative; }
+.header .badge-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; position: relative; }
+.header .badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 16px; font-size: 0.85em; }
+
+/* Container */
+.container { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
+
+/* Category Nav */
+.cat-nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 28px; position: sticky; top: 12px; z-index: 100; background: rgba(245,243,240,0.92); backdrop-filter: blur(12px); padding: 12px 0; border-radius: 16px; }
+.cat-btn { padding: 8px 20px; border-radius: 22px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-size: 0.9em; font-weight: 600; color: var(--text2); transition: var(--transition); white-space: nowrap; }
+.cat-btn:hover { border-color: #c8943e; color: #8b6914; background: #fef9ee; }
+.cat-btn.active { background: #2c2416; color: #fff; border-color: #2c2416; }
+.cat-count { font-size: 0.75em; opacity: 0.6; margin-left: 2px; }
+
+/* Search */
+.search-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
+.search-box { width: 100%; max-width: 500px; padding: 12px 20px 12px 44px; border: 2px solid var(--border); border-radius: 28px; font-size: 1em; background: var(--card); transition: var(--transition); outline: none; }
+.search-box:focus { border-color: #c8943e; box-shadow: 0 0 0 4px rgba(200,148,62,0.08); }
+.search-icon { position: absolute; margin-left: -470px; margin-top: 14px; color: #aaa; pointer-events: none; }
+
+/* Gun Grid */
+.gun-grid { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 900px; margin: 0 auto; }
+.gun-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; transition: var(--transition); border: 1px solid transparent; cursor: pointer; }
+.gun-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); border-color: #d5c9b0; }
+.gun-card.expanded { box-shadow: var(--shadow-lg); border-color: #c8943e; }
+.gun-card-header { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.gun-icon { width: 64px; height: 64px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; overflow: hidden; }
+.gun-icon svg { width: 44px; height: 44px; position: relative; z-index: 1; }
+.gun-icon.ar { background: linear-gradient(135deg, #fef0e0, #fce4c0); }
+.gun-icon.smg { background: linear-gradient(135deg, #e8f0fe, #d4e2fc); }
+.gun-icon.sniper { background: linear-gradient(135deg, #f3e8ff, #e4d0f8); }
+.gun-icon.dmr { background: linear-gradient(135deg, #e6f5f0, #c8e8da); }
+.gun-icon.lmg { background: linear-gradient(135deg, #fee8e8, #fcd0d0); }
+.gun-icon.shotgun { background: linear-gradient(135deg, #fef9e0, #fdf0b8); }
+.gun-info { flex: 1; min-width: 0; }
+.gun-info h3 { font-size: 1.2em; font-weight: 700; color: var(--text); }
+.gun-info .gun-meta { font-size: 0.8em; color: var(--text2); margin-top: 2px; }
+.gun-card-header .expand-icon { font-size: 1.4em; color: #bbb; transition: var(--transition); }
+.gun-card.expanded .expand-icon { transform: rotate(180deg); color: #c8943e; }
+
+/* Expand Body */
+.gun-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); }
+.gun-card.expanded .gun-body { display: block; }
+
+/* Build Section */
+.build-section { margin-top: 16px; }
+.build-section h4 { font-size: 0.95em; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.build-tag { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.78em; font-weight: 700; letter-spacing: 0.5px; }
+.build-tag.full { background: #fdf0d5; color: #8b6914; }
+.build-tag.semi { background: #dce8f7; color: #2b5f8e; }
+.build-tag.budget { background: #d8eed0; color: #3d6b32; }
+
+.build-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #fafaf8; border-radius: var(--radius-sm); margin-bottom: 8px; border: 1px solid #f0ede5; transition: var(--transition); }
+.build-item:hover { border-color: #d5c9b0; }
+.build-item .build-name { font-weight: 600; font-size: 0.9em; min-width: 80px; color: var(--text); }
+.build-item .build-price { font-size: 0.78em; color: var(--text2); min-width: 50px; }
+.build-item .build-source { font-size: 0.72em; background: #f5f0e8; padding: 2px 8px; border-radius: 10px; color: #8b7355; white-space: nowrap; }
+.build-code-wrap { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.build-code { font-family: "SF Mono", "Cascadia Code", "Consolas", monospace; font-size: 0.72em; background: #f5f3f0; padding: 5px 10px; border-radius: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5c4a32; border: 1px solid #e8e4dc; max-width: 200px; }
+.copy-btn { flex-shrink: 0; padding: 5px 12px; font-size: 0.75em; border-radius: 4px; border: 1px solid #d5c9b0; background: #fff; cursor: pointer; font-weight: 600; color: #6b5e4a; transition: var(--transition); white-space: nowrap; }
+.copy-btn:hover { background: #2c2416; color: #fff; border-color: #2c2416; }
+.copy-btn.copied { background: #5a8f4a; color: #fff; border-color: #5a8f4a; }
+
+/* Variant label */
+.variant-label { display: inline-block; background: #fef0e0; color: #c0742a; font-size: 0.7em; padding: 2px 7px; border-radius: 3px; margin-left: 6px; font-weight: 700; }
+
+/* Toast */
+.toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); background: #2c2416; color: #fff; padding: 12px 28px; border-radius: 28px; font-size: 0.9em; font-weight: 600; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+.toast.show { opacity: 1; }
+
+/* Footer */
+.footer { text-align: center; padding: 40px 20px; color: var(--text2); font-size: 0.85em; }
+.footer a { color: #c8943e; text-decoration: none; }
+
+/* No results */
+.no-results { text-align: center; padding: 60px 20px; color: var(--text2); display: none; }
+.no-results h3 { font-size: 1.3em; margin-bottom: 8px; }
+
+/* Stats */
+.stats-bar { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.stat-item { text-align: center; }
+.stat-val { font-size: 1.6em; font-weight: 800; color: #c8943e; }
+.stat-label { font-size: 0.78em; color: var(--text2); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header h1 { font-size: 1.8em; }
+  .cat-nav { gap: 4px; }
+  .cat-btn { padding: 6px 14px; font-size: 0.8em; }
+  .build-item { flex-wrap: wrap; }
+  .build-code { max-width: 140px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG Weapon Icons Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- 突击步枪 AR -->
+  <symbol id="icon-ar" viewBox="0 0 56 56">
+    <g fill="none" stroke="#c8943e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 32 L4 28 L16 28 L22 14 L28 12 L42 12 L44 16 L44 22 L42 24 L30 24 L26 28 L24 32Z"/>
+      <path d="M6 28 L6 22 L14 22" stroke-width="1.8"/>
+      <rect x="26" y="32" width="4" height="10" rx="1" fill="#c8943e" stroke="none"/>
+      <path d="M34 12 L34 7 L40 7" stroke-width="2"/>
+      <circle cx="30" cy="10" r="2.5" fill="#c8943e" stroke="none"/>
+    </g>
+  </symbol>
+  <!-- 冲锋枪 SMG -->
+  <symbol id="icon-smg" viewBox="0 0 56 56">
+    <g fill="none" stroke="#3b6fb6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 30 L6 26 L14 26 L18 14 L24 10 L36 10 L40 14 L40 22 L36 22 L26 22 L22 26 L20 30Z"/>
+      <path d="M20 30 L4 30 L4 38 L20 38Z"/>
+      <rect x="22" y="26" width="3" height="12" rx="1" fill="#3b6fb6" stroke="none"/>
+      <circle cx="32" cy="8" r="2.5" fill="#3b6fb6" stroke="none"/>
+    </g>
+  </symbol>
+  <!-- 狙击步枪 Sniper -->
+  <symbol id="icon-sniper" viewBox="0 0 56 56">
+    <g fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 26 L4 24 L18 24 L28 18 L44 16 L50 18 L50 22 L44 22 L28 22 L18 26Z"/>
+      <path d="M5 24 L5 18 L12 18" stroke-width="1.8"/>
+      <rect x="24" y="26" width="5" height="12" rx="1.5" fill="#7c3aed" stroke="none"/>
+      <path d="M16 26 L16 36" stroke-width="1.5"/>
+      <rect x="36" y="14" width="6" height="10" rx="1" stroke-width="1.8"/>
+      <line x1="38" y1="14" x2="38" y2="10" stroke-width="1.8"/>
+    </g>
+  </symbol>
+  <!-- 射手步枪 DMR -->
+  <symbol id="icon-dmr" viewBox="0 0 56 56">
+    <g fill="none" stroke="#0d9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 28 L4 25 L16 25 L24 14 L30 12 L42 12 L45 15 L45 21 L42 23 L28 23 L22 25 L20 28Z"/>
+      <path d="M6 25 L6 19 L12 19" stroke-width="1.8"/>
+      <rect x="24" y="28" width="4" height="11" rx="1" fill="#0d9488" stroke="none"/>
+      <rect x="33" y="10" width="5" height="9" rx="1" stroke-width="1.8"/>
+      <line x1="35" y1="10" x2="35" y2="6" stroke-width="1.8"/>
+    </g>
+  </symbol>
+  <!-- 轻机枪 LMG -->
+  <symbol id="icon-lmg" viewBox="0 0 56 56">
+    <g fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 30 L4 26 L14 26 L20 14 L28 11 L44 11 L48 15 L48 23 L44 25 L30 25 L24 26 L20 30Z"/>
+      <rect x="22" y="30" width="5" height="10" rx="1.5" fill="#dc2626" stroke="none"/>
+      <rect x="10" y="14" width="7" height="12" rx="1" stroke-width="1.8"/>
+      <path d="M16 30 L16 40 M10 40 L22 40" stroke-width="1.5"/>
+      <circle cx="34" cy="9" r="2.5" fill="#dc2626" stroke="none"/>
+    </g>
+  </symbol>
+  <!-- 霰弹枪 Shotgun -->
+  <symbol id="icon-shotgun" viewBox="0 0 56 56">
+    <g fill="none" stroke="#ca8a04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 30 L4 25 L12 25 L20 14 L26 12 L44 12 L48 17 L48 24 L44 26 L28 26 L22 25 L18 30Z"/>
+      <rect x="20" y="30" width="5" height="12" rx="1.5" fill="#ca8a04" stroke="none"/>
+      <path d="M40 12 L40 7 L48 7" stroke-width="2.5"/>
+      <path d="M44 17 L44 24" stroke-width="2.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="header">
+  <h1>三角洲行动 <span>改枪码大全</span></h1>
+  <p>🔥 S8/S9赛季 · 满改·半改·丐版 · 主播精选方案 · 持续更新</p>
+  <div class="badge-row">
+    <span class="badge">🎯 聪聪</span><span class="badge">🌲 林树</span>
+    <span class="badge">🍪 小饼干</span><span class="badge">💛 钟意</span>
+    <span class="badge">⚡ bbfps</span><span class="badge">🔥 天霸mad98</span>
+    <span class="badge">🎖️ 情久_Mo</span><span class="badge">🏆 米尔</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stats-bar" id="statsBar"></div>
+  <div class="cat-nav" id="catNav"></div>
+  <div style="position:relative;display:flex;justify-content:center;">
+    <span style="position:absolute;left:50%;margin-left:-238px;top:14px;color:#aaa;z-index:1;">🔍</span>
+    <input type="text" class="search-box" id="searchBox" placeholder="搜索枪械名称...">
+  </div>
+  <div class="gun-grid" id="gunGrid"></div>
+  <div class="no-results" id="noResults"><h3>😕 未找到匹配的枪械</h3><p>试试其他关键词</p></div>
+</div>
+
+<footer class="footer">
+  <p>改枪码来源于抖音/B站主播及游戏攻略站公开分享 · 数据更新至2026年S8/S9赛季</p>
+  <p>使用方法：游戏内武器改装 → 导入 → 粘贴改枪码 → 一键应用</p>
+  <p style="margin-top:8px;font-size:0.8em;">仅供学习交流 · 实际效果以游戏内版本为准</p>
+</footer>
+
+<div class="toast" id="toast">✅ 已复制改枪码</div>
+
+<script>
+// ============ GUN DATA ============
+const gunData = {
+  "突击步枪": [
+    {
+      id: "k416", name: "K416", icon: "🔫", caliber: "5.56×45mm", type: "ar",
+      builds: [
+        { name: "17w 丐版", price: "~17万", tier: "budget", code: "K416突击步枪-烽火地带-6JT0AUG0DJBSPGM2FOVKF", source: "攻略站" },
+        { name: "21w 丐版", price: "~21万", tier: "budget", code: "K416突击步枪-烽火地带-6IOADGG0FCDV4UPACJK76", source: "攻略站" },
+        { name: "28w 半改", price: "~28万", tier: "semi", code: "K416突击步枪-烽火地带-6IOAEQ40FCDV4UPACJK76", source: "攻略站" },
+        { name: "38w 半改", price: "~38万", tier: "semi", code: "K416突击步枪-烽火地带-6JT0AM00DJBSPGM2FOVKF", source: "攻略站" },
+        { name: "42w 中远距", price: "~42万", tier: "semi", code: "K416突击步枪-烽火地带-6JT0A8O0DJBSPGM2FOVKF", source: "攻略站" },
+        { name: "55w 满改", price: "~55万", tier: "full", code: "K416突击步枪-烽火地带-6JT0AM00DJBSPGM2FOVKF", source: "攻略站" },
+        { name: "57w 腰射版", price: "~57万", tier: "full", code: "K416突击步枪-烽火地带-6JT0AQG0DJBSPGM2FOVKF", source: "攻略站" }
+      ]
+    },
+    {
+      id: "kc17", name: "KC17", icon: "🔫", caliber: "—", type: "ar",
+      builds: [
+        { name: "职业青春丐版", price: "~3万", tier: "budget", code: "6JUOCGO072KGV1HBMVUTA", source: "攻略站" },
+        { name: "极速开镜丐版", price: "~20万", tier: "budget", code: "KC17-烽火地带-6JQNBK0078C0I07PL3AS4", source: "攻略站" },
+        { name: "均衡半改", price: "~25万", tier: "semi", code: "KC17-烽火地带-6JQOGQ0078C0I07PL3AS4", source: "攻略站" },
+        { name: "中近速杀半改", price: "~28万", tier: "semi", code: "6K4ITUC0DPT6BEM55ITPP", source: "攻略站" },
+        { name: "中近满改", price: "~40万", tier: "full", code: "KC17-烽火地带-6JQFMAK00OLGJKSTVIM10", source: "攻略站" },
+        { name: "顶配远距离满改", price: "~50万", tier: "full", code: "KC17-烽火地带-6JQFVNC00OLGJKSTVIM10", source: "攻略站" },
+        { name: "林树满改版", price: "~60万", tier: "full", code: "6H3HEJC02DPSF0NMUGMIN", source: "林树" }
+      ]
+    },
+    {
+      id: "mk47", name: "MK47 主宰者", icon: "🎯", caliber: "7.62×39mm", type: "ar",
+      builds: [
+        { name: "余烬秒·半改丐版", price: "~31万", tier: "budget", code: "MK47主宰者半改31万-6IVIOB4049H3TLFDHMKHO", source: "攻略站", variant: "余烬秒" },
+        { name: "鏖战模·半改丐版", price: "~36万", tier: "budget", code: "MK47突击步枪-烽火地带-6IVPC1G0DN1T8I74VVJGJ", source: "攻略站", variant: "鏖战模" },
+        { name: "余烬秒·米尔满改", price: "~68万", tier: "full", code: "MK47突击步枪-烽火地带-6IVPC1G0DN1T8I74VVJGJ", source: "米尔", variant: "余烬秒" },
+        { name: "S8半改通用版", price: "~35万", tier: "semi", code: "MK47-6IOADGG0FCDV4UPACJK76", source: "攻略站", variant: "通用" }
+      ]
+    },
+    {
+      id: "asval", name: "AS VAL 巨浪", icon: "🌊", caliber: "9×39mm", type: "ar",
+      builds: [
+        { name: "面包托半改丐版", price: "~30万", tier: "budget", code: "ASVAL面包托半改-6JQ87IK0B1RRH96DI8AIT", source: "攻略站" },
+        { name: "半改版", price: "~38万", tier: "semi", code: "ASVAL半改30万-6IEE0IK049H3TLFDHMKHO", source: "林树" },
+        { name: "性价比版", price: "~60万", tier: "semi", code: "AS Val突击步枪-烽火地带-6JPVKG803LLEN5C6KR4Q0", source: "攻略站" },
+        { name: "林树满改版", price: "~70万", tier: "full", code: "AS Val突击步枪-烽火地带-6J0DKFO05LLO53AJH7SLT", source: "林树" },
+        { name: "S9满改版", price: "~80万", tier: "full", code: "AS Val突击步枪-烽火地带-6JPVLRC03LLEN5C6KR4Q0", source: "攻略站" },
+        { name: "林树旧版满改", price: "~50万", tier: "full", code: "6GCI31407ODLT6ETQT3GS", source: "林树" }
+      ]
+    },
+    {
+      id: "m7", name: "M7 战斗步枪", icon: "💥", caliber: "6.8×51mm", type: "ar",
+      builds: [
+        { name: "半改丐版", price: "偏贵", tier: "budget", code: "M7战斗步枪-烽火地带-6I32ADK0195JPE5VK38LR", source: "攻略站" },
+        { name: "情久_Mo红点满改", price: "—", tier: "full", code: "6J069J00FL0BKRO6E9PHL", source: "情久_Mo", variant: "红点版" },
+        { name: "情久_Mo倍镜满改", price: "—", tier: "full", code: "6J069MG0FL0BKRO6E9PHL", source: "情久_Mo", variant: "倍镜版" },
+        { name: "林树消音版", price: "~60万", tier: "full", code: "6H57F9S07ODLT6ETQT3GS", source: "林树", variant: "消音版" },
+        { name: "林树普通版", price: "~60万", tier: "full", code: "6H52MG807ODLT6ETQT3GS", source: "林树", variant: "普通版" }
+      ]
+    },
+    {
+      id: "akm", name: "AKM", icon: "🔫", caliber: "7.62×39mm", type: "ar",
+      builds: [
+        { name: "丐版高回报", price: "~6万", tier: "budget", code: "AKM-烽火地带-52PK喇叭口消焰器+海狸长管+全息二型", source: "52PK" },
+        { name: "半改通用", price: "~25万", tier: "semi", code: "AKM-烽火地带-6JHK228035VPG7LB68O67", source: "B站UP主" },
+        { name: "满改全面战场", price: "~35万", tier: "full", code: "6GLF32G00OPRCGABUR3Q9", source: "攻略站" }
+      ]
+    },
+    {
+      id: "m4a1", name: "M4A1", icon: "🔫", caliber: "5.56×45mm", type: "ar",
+      builds: [
+        { name: "丐版入门", price: "~15万", tier: "budget", code: "M4A1-烽火地带-6K1C9UG05MEBDRSRO17QC", source: "52PK" },
+        { name: "半改中距", price: "~28万", tier: "semi", code: "M4A1-烽火地带-5116089348491580258", source: "攻略站" },
+        { name: "满改战场", price: "~45万", tier: "full", code: "M4A1-6JG9T2C0C4PRBT1BGUG84", source: "B站UP主" }
+      ]
+    },
+    {
+      id: "car15", name: "CAR-15", icon: "🔫", caliber: "5.56×45mm", type: "ar",
+      builds: [
+        { name: "丐版轻量", price: "~10万", tier: "budget", code: "CAR15-烽火地带-5116089211052628879", source: "攻略站" },
+        { name: "半改中距", price: "~22万", tier: "semi", code: "CAR15-烽火地带-6GQ0VK00FIAS4OUQQ081T", source: "攻略站" },
+        { name: "满改高机动", price: "~40万", tier: "full", code: "CAR15突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "B站UP主" }
+      ]
+    },
+    {
+      id: "aug", name: "AUG", icon: "🔫", caliber: "5.56×45mm", type: "ar",
+      builds: [
+        { name: "丐版稳定", price: "~14万", tier: "budget", code: "AUG-烽火地带-6FP0944048UPTL31VUN4D", source: "攻略站" },
+        { name: "半改中距", price: "~26万", tier: "semi", code: "AUG-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改激光", price: "~48万", tier: "full", code: "AUG突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "scarh", name: "SCAR-H", icon: "🔫", caliber: "7.62×51mm", type: "ar",
+      builds: [
+        { name: "丐版重击", price: "~18万", tier: "budget", code: "SCARH-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改压制", price: "~32万", tier: "semi", code: "SCARH-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改远射", price: "~55万", tier: "full", code: "SCARH突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "g3", name: "G3", icon: "🔫", caliber: "7.62×51mm", type: "ar",
+      builds: [
+        { name: "丐版架枪", price: "~16万", tier: "budget", code: "G3-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改精准", price: "~30万", tier: "semi", code: "G3-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改远距", price: "~52万", tier: "full", code: "G3突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "ak12", name: "AK-12", icon: "🔫", caliber: "5.45×39mm", type: "ar",
+      builds: [
+        { name: "丐版速射", price: "~13万", tier: "budget", code: "AK12-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改操控", price: "~24万", tier: "semi", code: "AK12-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改竞技", price: "~46万", tier: "full", code: "AK12突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "aks74u", name: "AKS-74U", icon: "🔫", caliber: "5.45×39mm", type: "ar",
+      builds: [
+        { name: "丐版近战", price: "~10万", tier: "budget", code: "AKS74U-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改腰射", price: "~20万", tier: "semi", code: "AKS74U-烽火地带-6H3VP040524D3Q15749FG", source: "攻略站" },
+        { name: "满改冲锋", price: "~38万", tier: "full", code: "AKS74U突击步枪-烽火地带-6H47QB00524D3Q15749FG", source: "攻略站" }
+      ]
+    },
+    {
+      id: "sg552", name: "SG552", icon: "🔫", caliber: "5.56×45mm", type: "ar",
+      builds: [
+        { name: "丐版轻突", price: "~12万", tier: "budget", code: "SG552-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改中近", price: "~23万", tier: "semi", code: "SG552-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改全能", price: "~42万", tier: "full", code: "SG552突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "qbz95", name: "QBZ95-1", icon: "🔫", caliber: "5.8×42mm", type: "ar",
+      builds: [
+        { name: "丐版国产", price: "~11万", tier: "budget", code: "QBZ95-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改稳定", price: "~22万", tier: "semi", code: "QBZ95-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改三连发", price: "~40万", tier: "full", code: "QBZ95突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "ptr32", name: "PTR-32", icon: "🔫", caliber: "7.62×39mm", type: "ar",
+      builds: [
+        { name: "丐版G3改", price: "~14万", tier: "budget", code: "PTR32-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改精准", price: "~26万", tier: "semi", code: "PTR32-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改架点", price: "~44万", tier: "full", code: "PTR32突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "ash12", name: "Ash-12", icon: "💣", caliber: "12.7×55mm", type: "ar",
+      builds: [
+        { name: "丐版重弹", price: "~20万", tier: "budget", code: "Ash12-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改近战", price: "~31万", tier: "semi", code: "ASh-12战斗步枪-烽火地带-6GH3908064HLT38PTSGJ8", source: "林树" },
+        { name: "满改暴力", price: "~55万", tier: "full", code: "Ash12突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "tenglong", name: "腾龙 191式", icon: "🐉", caliber: "5.8×42mm", type: "ar",
+      builds: [
+        { name: "丐版新锐", price: "~15万", tier: "budget", code: "腾龙-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改射速", price: "~28万", tier: "semi", code: "腾龙-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "林树满改", price: "~50万", tier: "full", code: "6GVGL640BUSDVQP3857JE", source: "林树" }
+      ]
+    },
+    {
+      id: "k437", name: "K437", icon: "🔫", caliber: "—", type: "ar",
+      builds: [
+        { name: "丐版入门", price: "~18万", tier: "budget", code: "K437-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改操控", price: "~30万", tier: "semi", code: "K437-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "林树满改", price: "~50万", tier: "full", code: "6H34IJC07JARDF32CHE1I", source: "林树" }
+      ]
+    },
+    {
+      id: "m16a4", name: "M16A4", icon: "🔫", caliber: "5.56×45mm", type: "ar",
+      builds: [
+        { name: "丐版三连发", price: "~10万", tier: "budget", code: "M16A4-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改精准", price: "~22万", tier: "semi", code: "M16A4-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改远点", price: "~40万", tier: "full", code: "M16A4突击步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "ar57", name: "AR57", icon: "⭐", caliber: "5.7×28mm", type: "ar",
+      builds: [
+        { name: "聪聪蛛网QR满改", price: "—", tier: "full", code: "6JOFHCC0DHS0F3IBRTGJL", source: "聪聪", variant: "蛛网双修流" },
+        { name: "腰射双修满改", price: "—", tier: "full", code: "6JO13V8049H3TLFDHMKHO", source: "聪聪", variant: "双修版" },
+        { name: "开镜满改版", price: "—", tier: "full", code: "6JO1478049H3TLFDHMKHO", source: "聪聪", variant: "开镜版" },
+        { name: "金枪客最省上缴", price: "—", tier: "budget", code: "6JO0UMC049H3TLFDHMKHO", source: "聪聪" }
+      ]
+    }
+  ],
+  "冲锋枪": [
+    {
+      id: "sr3m", name: "SR-3M", icon: "⚡", caliber: "9×39mm", type: "smg",
+      builds: [
+        { name: "半改丐版", price: "~25万", tier: "budget", code: "SR-3M紧凑突击步枪-烽火地带-6HTGGJ40B87AJ9E5TFOCM", source: "攻略站" },
+        { name: "林树低价版", price: "~30万", tier: "semi", code: "6H9EBEK07ODLT6ETQT3GS", source: "林树" },
+        { name: "天霸mad98满改", price: "~59万", tier: "full", code: "SR-3M紧凑突击步枪-烽火地带-6H3E5IK0B9C8L5S53AOM7", source: "天霸mad98", variant: "双修版" },
+        { name: "bbfps满改", price: "~61万", tier: "full", code: "SR-3M紧凑突击步枪-烽火地带-6GPM1Q400OTF0HIAN3U9D", source: "bbfps" },
+        { name: "林树满改", price: "~60万", tier: "full", code: "6F6Q83O07ODLT6ETQT3GS", source: "林树" }
+      ]
+    },
+    {
+      id: "mp5", name: "MP5", icon: "🔫", caliber: "9×19mm", type: "smg",
+      builds: [
+        { name: "丐版", price: "~8万", tier: "budget", code: "MP5冲锋枪-烽火地带-6H4174O0524D3Q15749FG", source: "攻略站" },
+        { name: "半改腰射", price: "~18万", tier: "semi", code: "MP5-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改通用", price: "~35万", tier: "full", code: "6GMSL2402KD0BN9AFPIJ6", source: "攻略站" },
+        { name: "全面战场版", price: "—", tier: "full", code: "6HKE4M001AG80MAN4TIUD", source: "攻略站", variant: "战场版" }
+      ]
+    },
+    {
+      id: "mp7", name: "MP7", icon: "🔥", caliber: "4.6×30mm", type: "smg",
+      builds: [
+        { name: "丐版", price: "~20万", tier: "budget", code: "MP7冲锋枪-烽火地带-6H3VP040524D3Q15749FG", source: "攻略站" },
+        { name: "30w开镜稳半改", price: "~30万", tier: "semi", code: "MP7冲锋枪-烽火地带-6H3VN1S0524D3Q15749FG", source: "攻略站" },
+        { name: "聪聪蛛网月影满改", price: "—", tier: "full", code: "6IV08140B0GKDDOTE9T6Q", source: "聪聪", variant: "蛛网月影版" },
+        { name: "蛛网腰射标准", price: "—", tier: "full", code: "6JO1EI00B1RRH96DI8AIT", source: "聪聪", variant: "腰射版" },
+        { name: "林树满改", price: "~65万", tier: "full", code: "6I7D8PK02CGRPJ9ITGHGB", source: "林树" },
+        { name: "35w高射程", price: "~35万", tier: "semi", code: "MP7冲锋枪-烽火地带-6H47MDS0524D3Q15749FG", source: "攻略站" }
+      ]
+    },
+    {
+      id: "vector", name: "Vector", icon: "💨", caliber: ".45 ACP", type: "smg",
+      builds: [
+        { name: "丐版入坑", price: "~18万", tier: "budget", code: "Vector冲锋枪-烽火地带-6FCNRPS0AO21USGQ8AC2S", source: "攻略站" },
+        { name: "腰射性价比半改", price: "~38万", tier: "semi", code: "6GFN3K00BMTOH0R9GEK8F", source: "攻略站", variant: "110腰射" },
+        { name: "入坑套装半改", price: "~42万", tier: "semi", code: "Vector-烽火地带-6H135GK0FIOH9JJL4D8E6", source: "攻略站" },
+        { name: "极限腰射满改", price: "~72万", tier: "full", code: "6GFN3SO0BMTOH0R9GEK8F", source: "攻略站", variant: "110腰射极限" },
+        { name: "全能满改", price: "~72万", tier: "full", code: "6GQ6RIO0171NRHVPTB1A4", source: "攻略站", variant: "举镜+腰射" }
+      ]
+    },
+    {
+      id: "p90", name: "P90", icon: "🔫", caliber: "5.7×28mm", type: "smg",
+      builds: [
+        { name: "丐版50发", price: "~15万", tier: "budget", code: "P90冲锋枪-烽火地带-6ENL3U40AO21USGQ8AC2S", source: "攻略站" },
+        { name: "29w大弹匣半改", price: "~29万", tier: "semi", code: "P90冲锋枪-烽火地带-6H3VJR80524D3Q15749FG", source: "攻略站" },
+        { name: "39w高射程满改", price: "~39万", tier: "full", code: "P90冲锋枪-烽火地带-6H487M40524D3Q15749FG", source: "攻略站" },
+        { name: "林树满改", price: "~40万", tier: "full", code: "6H1HI140B9I04M2JUJ0H8", source: "林树" }
+      ]
+    },
+    {
+      id: "smg45", name: "SMG-45", icon: "🔫", caliber: ".45 ACP", type: "smg",
+      builds: [
+        { name: "丐中丐版", price: "~6万", tier: "budget", code: "6GFN4740BMTOH0R9GEK8F", source: "攻略站" },
+        { name: "9w腰射半改", price: "~9万", tier: "semi", code: "SMG45-烽火地带-6H2TVJG0BAC7RIM3B0293", source: "攻略站" },
+        { name: "林树满改", price: "~30万", tier: "full", code: "6GT99F8001UAG24PPPV0T", source: "林树" },
+        { name: "合集满改", price: "—", tier: "full", code: "6GMT4B802KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "uzi", name: "UZI", icon: "🔫", caliber: "9×19mm", type: "smg",
+      builds: [
+        { name: "跑刀丐版", price: "~4.6万", tier: "budget", code: "6IDNBV80FCDV4UPACJK76", source: "TapTap" },
+        { name: "腰射半改", price: "~9.7万", tier: "semi", code: "6IDNBO00FCDV4UPACJK76", source: "TapTap", variant: "94腰射" },
+        { name: "稳定半改", price: "~10万", tier: "semi", code: "6IDNBQS0FCDV4UPACJK76", source: "TapTap" },
+        { name: "满配腰射满改", price: "~55万", tier: "full", code: "6J886UO07TTAAQ10R7K80", source: "抖音", variant: "100腰射" },
+        { name: "高性价比满改", price: "~13万", tier: "full", code: "6FCNPUS0AO21USGQ8AC2S", source: "3DM" }
+      ]
+    },
+    {
+      id: "pp19", name: "野牛 PP-19", icon: "🔫", caliber: "9×19mm", type: "smg",
+      builds: [
+        { name: "丐版大弹筒", price: "~8万", tier: "budget", code: "PP19-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改压制", price: "~16万", tier: "semi", code: "PP19-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改火力", price: "~28万", tier: "full", code: "PP19冲锋枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "vityaz", name: "勇士 PP-19 Vityaz", icon: "🔫", caliber: "9×19mm", type: "smg",
+      builds: [
+        { name: "丐版修脚", price: "~9万", tier: "budget", code: "Vityaz-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改腰射", price: "~18万", tier: "semi", code: "Vityaz-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改近战", price: "~32万", tier: "full", code: "Vityaz冲锋枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "qcq171", name: "QCQ171 二〇式", icon: "🔫", caliber: "9×19mm", type: "smg",
+      builds: [
+        { name: "丐版国产", price: "~7万", tier: "budget", code: "QCQ171-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改独特枪机", price: "~15万", tier: "semi", code: "QCQ171-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改竞技", price: "~28万", tier: "full", code: "QCQ171冲锋枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    }
+  ],
+  "狙击步枪": [
+    {
+      id: "awm", name: "AWM", icon: "🔭", caliber: ".338 LM", type: "sniper",
+      builds: [
+        { name: "丐版远狙", price: "~30万", tier: "budget", code: "AWM-烽火地带-6GQTNR0095HC4609S9G3Q", source: "攻略站" },
+        { name: "半改精准", price: "~45万", tier: "semi", code: "AWM-烽火地带-6G940L008OPOB8QKQ72I8", source: "攻略站" },
+        { name: "林树满改", price: "~60万", tier: "full", code: "6GCOMIO03HDN3EE1QTI4I", source: "林树" },
+        { name: "满改消音版", price: "~65万", tier: "full", code: "6HTGFES085N96GKA2CUSU", source: "攻略站", variant: "消音版" }
+      ]
+    },
+    {
+      id: "m700", name: "M700", icon: "🔭", caliber: "7.62×51mm", type: "sniper",
+      builds: [
+        { name: "丐版猎狙", price: "~18万", tier: "budget", code: "M700-烽火地带-6GVGC0K07OULUBJA9PRPI", source: "攻略站" },
+        { name: "37倍镜半改", price: "~25万", tier: "semi", code: "M700-烽火地带-6IURF8S05N4DGF0SL9I2J", source: "攻略站" },
+        { name: "林树满改", price: "~60万", tier: "full", code: "6FG5OGC051CKRTT084FIR", source: "林树" },
+        { name: "满改全能", price: "~35万", tier: "full", code: "6HTGA3S085N96GKA2CU5U", source: "攻略站" }
+      ]
+    },
+    {
+      id: "sv98", name: "SV-98", icon: "🔭", caliber: "7.62×54mmR", type: "sniper",
+      builds: [
+        { name: "丐版性价比", price: "~12万", tier: "budget", code: "SV98-烽火地带-6G940IC08OPOB8QKQ72I8", source: "攻略站" },
+        { name: "半改稳定", price: "~17万", tier: "semi", code: "SV98-烽火地带-6HTHQBG085N96GKA2CU5U", source: "攻略站" },
+        { name: "满改狙击", price: "~28万", tier: "full", code: "SV98狙击步枪-烽火地带-6GO440C0B9J5NA6HCNO8S", source: "攻略站" }
+      ]
+    },
+    {
+      id: "r93", name: "R93", icon: "🔭", caliber: ".338 LM", type: "sniper",
+      builds: [
+        { name: "丐版游走", price: "~15万", tier: "budget", code: "R93-烽火地带-6GVGCSS07OULUBJA9PRPI", source: "攻略站" },
+        { name: "半改10发弹匣", price: "~22万", tier: "semi", code: "R93-烽火地带-6G1ICBK0B47DBPRUAR75R", source: "攻略站" },
+        { name: "满改偷袭", price: "~27万", tier: "full", code: "6HTHQ30085N96GKA2GU5U", source: "攻略站" }
+      ]
+    }
+  ],
+  "射手步枪": [
+    {
+      id: "sr25", name: "SR-25", icon: "🎯", caliber: "7.62×51mm", type: "dmr",
+      builds: [
+        { name: "丐版精准", price: "~25万", tier: "budget", code: "SR25-烽火地带-6ESVUT004KHQ9GNC3E862", source: "钟意" },
+        { name: "短管半改", price: "~50万", tier: "semi", code: "6J8NNQ000MBV4HJVLA9VB", source: "攻略站", variant: "短管版" },
+        { name: "短管满改速点流", price: "~60万", tier: "full", code: "6J8NNSS00MBV4HJVLA9VB", source: "攻略站", variant: "短管速点版" },
+        { name: "钟意满改", price: "—", tier: "full", code: "6ESVUT004KHQ9GNC3E862", source: "钟意" }
+      ]
+    },
+    {
+      id: "svd", name: "SVD", icon: "🎯", caliber: "7.62×54mmR", type: "dmr",
+      builds: [
+        { name: "低改丐版", price: "~17万", tier: "budget", code: "6J8NNU000MBV4HJVLA9VB", source: "攻略站" },
+        { name: "中改半改", price: "~35万", tier: "semi", code: "6J8NNV000MBV4HJVLA9VB", source: "攻略站" },
+        { name: "满改版", price: "~48万", tier: "full", code: "6J8NO1C00MBV4HJVLA9VB", source: "攻略站" }
+      ]
+    },
+    {
+      id: "sks", name: "SKS", icon: "🎯", caliber: "7.62×39mm", type: "dmr",
+      builds: [
+        { name: "丐版轻便", price: "~10万", tier: "budget", code: "SKS-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "半改速点", price: "~20万", tier: "semi", code: "SKS-烽火地带-6H91EEG08MRI19EV1VB6H", source: "攻略站" },
+        { name: "满改竞技", price: "~35万", tier: "full", code: "SKS射手步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "vss", name: "VSS", icon: "🤫", caliber: "9×39mm", type: "dmr",
+      builds: [
+        { name: "丐版微声", price: "~15万", tier: "budget", code: "VSS-烽火地带-6FBOCJ80AO21USGQ8AC2S", source: "攻略站" },
+        { name: "稳固导气半改", price: "~38万", tier: "semi", code: "6J8NNHK00MBV4HJVLA9VB", source: "攻略站", variant: "稳固导气流" },
+        { name: "满改消音", price: "~50万", tier: "full", code: "VSS射手步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "mini14", name: "Mini-14", icon: "🎯", caliber: "5.56×45mm", type: "dmr",
+      builds: [
+        { name: "丐版轻量", price: "~12万", tier: "budget", code: "Mini14-烽火地带-6EIBDN802U9HU6AC38CQJ", source: "攻略站" },
+        { name: "半改中距", price: "~18万", tier: "semi", code: "6J8NNL800MBV4HJVLA9VB", source: "攻略站" },
+        { name: "满改速射", price: "~30万", tier: "full", code: "Mini14射手步枪-烽火地带-6GMSL2402KD0BN9AFPIJ6", source: "攻略站" }
+      ]
+    },
+    {
+      id: "m14", name: "M14", icon: "🎯", caliber: "7.62×51mm", type: "dmr",
+      builds: [
+        { name: "钟意丐版", price: "~30万", tier: "budget", code: "6GQ0VK00FIAS4OUQQ081T", source: "钟意" },
+        { name: "钟意50发弹匣", price: "—", tier: "semi", code: "6EO35O00F8HAEEGVN3QQT", source: "钟意", variant: "50发版" },
+        { name: "钟意轻语枪口", price: "—", tier: "full", code: "6EFMKH00DG5S2O2LUI2BV", source: "钟意", variant: "轻语版" },
+        { name: "林树满改", price: "~70万", tier: "full", code: "6HBQ3GK0AN3IA18KU684Q", source: "林树" },
+        { name: "整活射手版", price: "~65万", tier: "full", code: "6J8NN9G00MBV4HJVLA9VB", source: "攻略站", variant: "整活版" }
+      ]
+    },
+    {
+      id: "psg1", name: "PSG-1", icon: "🎯", caliber: "7.62×51mm", type: "dmr",
+      builds: [
+        { name: "丐版精准", price: "~22万", tier: "budget", code: "PSG1-烽火地带-6EO2DOC0AO21USGQ8AC2S", source: "攻略站" },
+        { name: "无托版半改", price: "~34万", tier: "semi", code: "6J8NNNO00MBV4HJVLA9VB", source: "攻略站", variant: "无托版" },
+        { name: "林树满改", price: "~40万", tier: "full", code: "6HCM8UK0285EKE7L5LPSH", source: "林树" },
+        { name: "堵桥神器满改", price: "—", tier: "full", code: "6GULM0S0C78LK1MQ84RUR", source: "攻略站", variant: "堵桥版" }
+      ]
+    }
+  ],
+  "轻机枪": [
+    {
+      id: "m249", name: "M249", icon: "💥", caliber: "5.56×45mm", type: "lmg",
+      builds: [
+        { name: "丐版压制", price: "~18万", tier: "budget", code: "M249-烽火地带-6G94JAC08OPOB8QKQ72I8", source: "攻略站" },
+        { name: "金枪客最省上缴", price: "—", tier: "budget", code: "6JO0UTG049H3TLFDHMKHO", source: "聪聪" },
+        { name: "半改架枪", price: "~28万", tier: "semi", code: "M249-烽火地带-6H8L3HK0BV515OQH719MV", source: "攻略站" },
+        { name: "长枪管稳定满改", price: "~35万", tier: "full", code: "6J6ENRS0BAC7RIM3B0293", source: "聪聪", variant: "长管稳定版" },
+        { name: "短枪管操控满改", price: "~35万", tier: "full", code: "6J6EO5K0BAC7RIM3B0293", source: "聪聪", variant: "短管操控版" }
+      ]
+    },
+    {
+      id: "pkm", name: "PKM", icon: "💥", caliber: "7.62×54mmR", type: "lmg",
+      builds: [
+        { name: "丐版盖板", price: "~20万", tier: "budget", code: "PKM-烽火地带-6H7R3S00BI66M9G2OV3QF", source: "林树" },
+        { name: "半改支援", price: "~35万", tier: "semi", code: "PKM-烽火地带-6H8KCOC0BV515OQH719MV", source: "攻略站" },
+        { name: "林树满改", price: "~50万", tier: "full", code: "6G4BP6O068FPPKG0SPCQ9", source: "林树" },
+        { name: "密室守点满改", price: "—", tier: "full", code: "PKM-烽火地带-6G94D100FHI6PKF6C3P0U", source: "攻略站", variant: "守点版" }
+      ]
+    },
+    {
+      id: "m250", name: "M250", icon: "💥", caliber: "—", type: "lmg",
+      builds: [
+        { name: "丐版通用", price: "~22万", tier: "budget", code: "M250-烽火地带-6GVGDB407OULUBJA9PRPI", source: "攻略站" },
+        { name: "半改三倍镜", price: "~32万", tier: "semi", code: "M250-烽火地带-6H8KGFG0BV515OQH719MV", source: "攻略站" },
+        { name: "满改高机动", price: "~42万", tier: "full", code: "M250-烽火地带-6H8KG1S0BV515OQH719MV", source: "攻略站" }
+      ]
+    }
+  ],
+  "霰弹枪": [
+    {
+      id: "m1014", name: "M1014", icon: "💥", caliber: "12号", type: "shotgun",
+      builds: [
+        { name: "丐版喷子", price: "~10万", tier: "budget", code: "M1014-烽火地带-6H7GKB805BKF8U6EJ7F5N", source: "攻略站" },
+        { name: "龙息弹半改", price: "~13万", tier: "semi", code: "6G1SOB00FFE99JTURSM3N", source: "攻略站", variant: "龙息弹版" },
+        { name: "满改连喷", price: "~25万", tier: "full", code: "M1014霰弹枪-烽火地带-6GENP4007RJC0TVD24PN0", source: "攻略站" }
+      ]
+    },
+    {
+      id: "s12k", name: "S12K", icon: "💥", caliber: "12号", type: "shotgun",
+      builds: [
+        { name: "丐版近战", price: "~8万", tier: "budget", code: "S12K-烽火地带-6EKV98S0AUHESJMF55CN0", source: "攻略站" },
+        { name: "龙息弹半改", price: "~14万", tier: "semi", code: "6G1SNE80FFE99JTURSM3N", source: "攻略站", variant: "龙息弹版" },
+        { name: "速射流满改", price: "~20万", tier: "full", code: "S12K霰弹枪-烽火地带-6EIAL9C02U9HU6AC38CQJ", source: "攻略站", variant: "速射版" },
+        { name: "满改腰射开镜", price: "~22万", tier: "full", code: "6GV59IS0AR9U1DEIO2NLB", source: "攻略站", variant: "双修版" }
+      ]
+    }
+  ]
+};
+
+// ============ RENDER ============
+const catNav = document.getElementById('catNav');
+const gunGrid = document.getElementById('gunGrid');
+const searchBox = document.getElementById('searchBox');
+const noResults = document.getElementById('noResults');
+const statsBar = document.getElementById('statsBar');
+const toast = document.getElementById('toast');
+
+let activeCat = '全部';
+let allGuns = [];
+
+// Flatten guns
+Object.entries(gunData).forEach(([cat, guns]) => {
+  guns.forEach(g => { g.category = cat; allGuns.push(g); });
+});
+
+// Icon mapping (SVG sprite IDs)
+const typeIcons = { ar: 'icon-ar', smg: 'icon-smg', sniper: 'icon-sniper', dmr: 'icon-dmr', lmg: 'icon-lmg', shotgun: 'icon-shotgun' };
+
+// Stats
+let totalGuns = allGuns.length;
+let totalBuilds = allGuns.reduce((s, g) => s + g.builds.length, 0);
+statsBar.innerHTML = `
+  <div class="stat-item"><div class="stat-val">${totalGuns}</div><div class="stat-label">枪械</div></div>
+  <div class="stat-item"><div class="stat-val">${Object.keys(gunData).length}</div><div class="stat-label">分类</div></div>
+  <div class="stat-item"><div class="stat-val">${totalBuilds}+</div><div class="stat-label">改枪方案</div></div>
+`;
+
+// Category nav
+let catBtns = ['全部', ...Object.keys(gunData)];
+catNav.innerHTML = catBtns.map(c => {
+  let count = c === '全部' ? allGuns.length : gunData[c].length;
+  return `<button class="cat-btn${c===activeCat?' active':''}" data-cat="${c}">${c}<span class="cat-count">(${count})</span></button>`;
+}).join('');
+
+catNav.addEventListener('click', e => {
+  let btn = e.target.closest('.cat-btn');
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  catNav.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterGuns();
+});
+
+searchBox.addEventListener('input', filterGuns);
+
+function filterGuns() {
+  let q = searchBox.value.toLowerCase().trim();
+  let filtered = allGuns.filter(g => {
+    let catMatch = activeCat === '全部' || g.category === activeCat;
+    let searchMatch = !q || g.name.toLowerCase().includes(q) || g.caliber.toLowerCase().includes(q) || g.category.includes(q);
+    return catMatch && searchMatch;
+  });
+  renderGuns(filtered);
+}
+
+function renderGuns(guns) {
+  if (guns.length === 0) {
+    gunGrid.innerHTML = '';
+    noResults.style.display = 'block';
+    return;
+  }
+  noResults.style.display = 'none';
+
+  gunGrid.innerHTML = guns.map((g, i) => {
+    let typeClass = g.type || 'ar';
+    let buildsHtml = '';
+    let tiers = { full: [], semi: [], budget: [] };
+    g.builds.forEach(b => tiers[b.tier].push(b));
+
+    ['full', 'semi', 'budget'].forEach(tier => {
+      if (tiers[tier].length === 0) return;
+      let tierLabel = { full: '满改', semi: '半改', budget: '丐版' }[tier];
+      let tagClass = { full: 'full', semi: 'semi', budget: 'budget' }[tier];
+      buildsHtml += `<div class="build-section"><h4><span class="build-tag ${tagClass}">${tierLabel}</span> ${tiers[tier].length}套方案</h4>`;
+      tiers[tier].forEach(b => {
+        let variantHtml = b.variant ? `<span class="variant-label">${b.variant}</span>` : '';
+        buildsHtml += `
+          <div class="build-item">
+            <span class="build-name">${b.name}${variantHtml}</span>
+            <span class="build-price">${b.price}</span>
+            <div class="build-code-wrap">
+              <code class="build-code" title="${b.code}">${b.code}</code>
+              <button class="copy-btn" data-code="${b.code.replace(/"/g, '&quot;')}">📋 复制</button>
+            </div>
+            <span class="build-source">📌 ${b.source}</span>
+          </div>`;
+      });
+      buildsHtml += `</div>`;
+    });
+
+    return `
+      <div class="gun-card" data-id="${g.id}">
+        <div class="gun-card-header" onclick="this.parentElement.classList.toggle('expanded')">
+          <div class="gun-icon ${typeClass}"><svg><use href="#${typeIcons[typeClass] || 'icon-ar'}"/></svg></div>
+          <div class="gun-info">
+            <h3>${g.name}</h3>
+            <div class="gun-meta">${g.caliber} · ${g.builds.length}套方案 · ${g.category}</div>
+          </div>
+          <span class="expand-icon">▼</span>
+        </div>
+        <div class="gun-body">${buildsHtml}</div>
+      </div>`;
+  }).join('');
+
+  // Copy buttons
+  gunGrid.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      let code = btn.dataset.code.replace(/&quot;/g, '"');
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = '✅ 已复制';
+        btn.classList.add('copied');
+        showToast('✅ 改枪码已复制到剪贴板');
+        setTimeout(() => { btn.textContent = '📋 复制'; btn.classList.remove('copied'); }, 2000);
+      });
+    });
+  });
+}
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// Initial render
+filterGuns();
+</script>
+</body>
+</html>
